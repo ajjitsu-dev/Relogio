@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relógio Digital</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        font-family: Arial, sans-serif;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+
+    .relogio {
+        font-size: 60px;
+        font-weight: bold;
+        background: rgba(0,0,0,0.3);
+        padding: 20px 40px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .data {
+        margin-top: 15px;
+        font-size: 20px;
+        opacity: 0.8;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="relogio" id="hora">00:00:00</div>
+<div class="data" id="data"></div>
+
+<script>
+function atualizarRelogio() {
+    const agora = new Date();
+
+    let horas = agora.getHours().toString().padStart(2, '0');
+    let minutos = agora.getMinutes().toString().padStart(2, '0');
+    let segundos = agora.getSeconds().toString().padStart(2, '0');
+
+    let dia = agora.getDate();
+    let mes = agora.getMonth() + 1;
+    let ano = agora.getFullYear();
+
+    document.getElementById("hora").innerText = `${horas}:${minutos}:${segundos}`;
+    document.getElementById("data").innerText = `${dia}/${mes}/${ano}`;
+}
+
+setInterval(atualizarRelogio, 1000);
+atualizarRelogio();
+</script>
+
+</body>
+</html>
